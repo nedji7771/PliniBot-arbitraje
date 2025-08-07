@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Симулятор города — Глубокий анализ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Симулятор города</h1>
+    <div class="header-kpis">
+      <div class="kpi"><span>Население</span><strong id="kpi-population">0</strong></div>
+      <div class="kpi"><span>Бюджет</span><strong id="kpi-budget">$0</strong></div>
+      <div class="kpi"><span>Счастье</span><strong id="kpi-happiness">0</strong></div>
+      <div class="kpi"><span>Безработица</span><strong id="kpi-unemployment">0%</strong></div>
+      <div class="kpi"><span>Загрязнение</span><strong id="kpi-pollution">0</strong></div>
+      <div class="kpi"><span>Пробки</span><strong id="kpi-traffic">0%</strong></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="controls">
+        <div class="control-row">
+          <button id="btn-play" class="primary">Старт</button>
+          <button id="btn-pause">Пауза</button>
+          <label class="inline">
+            Скорость
+            <select id="speed-select">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+              <option value="8">8x</option>
+            </select>
+          </label>
+        </div>
+        <div class="control-row">
+          <label>Налог, %
+            <input id="tax-rate" type="range" min="0" max="30" value="10" />
+            <span id="tax-rate-value">10%</span>
+          </label>
+        </div>
+        <div class="control-row budget-row">
+          <div>Доход: <strong id="income">$0</strong></div>
+          <div>Расход: <strong id="expense">$0</strong></div>
+        </div>
+      </section>
+
+      <section class="tools">
+        <h3>Строительство</h3>
+        <div class="tool-grid">
+          <button data-tool="bulldoze">Снос</button>
+          <button data-tool="road">Дорога</button>
+          <button data-tool="residential">Жилая</button>
+          <button data-tool="commercial">Коммерч.</button>
+          <button data-tool="industrial">Промышл.</button>
+          <button data-tool="park">Парк</button>
+          <button data-tool="power">Электро</button>
+          <button data-tool="water">Вода</button>
+        </div>
+        <div class="control-row">
+          <label>Кисть: 
+            <select id="brush-size">
+              <option value="1">1×1</option>
+              <option value="2">2×2</option>
+              <option value="3">3×3</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="analysis">
+        <h3>Глубокий анализ</h3>
+        <div class="diagnostics" id="diagnostics"></div>
+        <div class="whatif">
+          <h4>Сценарный анализ</h4>
+          <label>Налог (what-if):
+            <input id="whatif-tax" type="range" min="0" max="30" value="10" />
+            <span id="whatif-tax-value">10%</span>
+          </label>
+          <label>Горизонт (мес.):
+            <input id="whatif-horizon" type="range" min="6" max="60" value="24" />
+            <span id="whatif-horizon-value">24</span>
+          </label>
+          <button id="btn-whatif" class="secondary">Проанализировать</button>
+          <div id="whatif-summary" class="whatif-summary"></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="board">
+      <canvas id="map" width="768" height="768"></canvas>
+      <div class="legend">
+        <span><i class="legend-swatch empty"></i>Пусто</span>
+        <span><i class="legend-swatch road"></i>Дорога</span>
+        <span><i class="legend-swatch residential"></i>Жилая</span>
+        <span><i class="legend-swatch commercial"></i>Коммерч.</span>
+        <span><i class="legend-swatch industrial"></i>Промышл.</span>
+        <span><i class="legend-swatch park"></i>Парк</span>
+        <span><i class="legend-swatch power"></i>Электро</span>
+        <span><i class="legend-swatch water"></i>Вода</span>
+      </div>
+    </section>
+
+    <aside class="charts">
+      <h3>Индикаторы</h3>
+      <div class="chart-row">
+        <div class="chart"><canvas id="chart-pop" width="240" height="80"></canvas><span>Население</span></div>
+        <div class="chart"><canvas id="chart-budget" width="240" height="80"></canvas><span>Бюджет</span></div>
+        <div class="chart"><canvas id="chart-happiness" width="240" height="80"></canvas><span>Счастье</span></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart"><canvas id="chart-unemployment" width="240" height="80"></canvas><span>Безработица</span></div>
+        <div class="chart"><canvas id="chart-pollution" width="240" height="80"></canvas><span>Загрязнение</span></div>
+        <div class="chart"><canvas id="chart-traffic" width="240" height="80"></canvas><span>Пробки</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <span>Подсказка: стройте дороги, затем жильё, бизнес и промзоны; следите за балансом электроэнергии и воды.</span>
+  </footer>
+
+  <script defer src="main.js"></script>
+</body>
+</html>
